@@ -1,3 +1,4 @@
+
 # Ibaceta Salon Insights 🚀
 
 Una aplicación web profesional diseñada para la gestión comercial y registro de consultas de clientes para los salones de Ibaceta.
@@ -17,9 +18,9 @@ Una aplicación web profesional diseñada para la gestión comercial y registro 
 - **Backend/Base de Datos:** Firebase Firestore & Authentication.
 - **Componentes UI:** ShadCN UI & Lucide Icons.
 
-## ⚙️ Configuración
+## ⚙️ Configuración para Desarrolladores
 
-La aplicación utiliza variables de entorno para las credenciales de Firebase. Asegúrate de configurar las siguientes variables en tu plataforma de despliegue (Vercel/GitHub):
+Para que la aplicación funcione en otro entorno, se deben configurar las siguientes variables de entorno (en Vercel o en un archivo `.env.local`):
 
 - `NEXT_PUBLIC_FIREBASE_API_KEY`
 - `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`
