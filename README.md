@@ -1,32 +1,42 @@
-# Salon Insights
+# Salon Insights 🚀
 
-Una aplicación web profesional diseñada para registrar, clasificar y reportar consultas de clientes recibidas a través de diferentes canales (WhatsApp y Llamadas), optimizando la gestión de ventas para equipos comerciales.
+Una aplicación web profesional y robusta diseñada para la gestión comercial de salones. Permite registrar, clasificar y reportar consultas de clientes recibidas a través de WhatsApp y llamadas telefónicas, optimizando el seguimiento de ventas.
 
-## 🚀 Características Principales
+## ✨ Características Principales
 
-- **Registro Eficiente:** Formularios optimizados para consultas por WhatsApp y Llamadas.
-- **Autocompletado Inteligente:** Los datos del vendedor y el salón se cargan automáticamente según el usuario que inició sesión.
-- **Panel de Control (Admin):** Acceso exclusivo para administradores con visualización de reportes.
-- **Filtros Avanzados:** Filtrado potente por rango de fechas, salón específico, canal de origen y estado del interés.
-- **Exportación a CSV:** Permite descargar los registros filtrados para trabajar en Excel o Google Sheets.
-- **Seguridad:** Autenticación robusta con Firebase y roles de usuario (Admin/Vendedor).
+- **Registro Multi-canal:** Formularios especializados para consultas por WhatsApp (con detección de origen como Meta Ads) y llamadas.
+- **Inteligencia de Usuario:** Autocompletado automático del nombre del vendedor y el salón basado en el perfil del usuario autenticado.
+- **Dashboard Administrativo:** Panel exclusivo para administradores con visualización de métricas clave.
+- **Reportes Avanzados:**
+  - Filtrado por rango de fechas (Inicio - Fin).
+  - Filtros por Salón, Canal y Nivel de Interés (Caliente, Templado, Frío, Erróneo).
+- **Exportación de Datos:** Descarga de reportes filtrados en formato CSV para análisis en Excel o Google Sheets.
+- **Seguridad de Nivel Empresarial:** Autenticación con Firebase Auth y roles de usuario gestionados en Firestore.
+- **Interfaz Moderna:** Diseño responsivo y elegante utilizando Tailwind CSS y ShadCN UI.
 
 ## 🛠️ Tecnologías Utilizadas
 
 - **Frontend:** Next.js 15 (App Router), React, Tailwind CSS, ShadCN UI.
-- **Backend:** Firebase (Firestore y Authentication).
+- **Backend & Seguridad:** Firebase (Firestore, Authentication).
 - **Iconografía:** Lucide React.
-- **Despliegue:** Vercel.
+- **Despliegue sugerido:** Vercel.
 
-## 📋 Configuración
+## ⚙️ Configuración del Entorno
 
-Para ejecutar este proyecto localmente:
+Para que la aplicación funcione, es necesario configurar las credenciales de Firebase en el archivo `src/lib/firebase.ts`.
 
-1. Clona el repositorio.
-2. Instala las dependencias: `npm install`.
-3. Configura tus credenciales de Firebase en el archivo `src/lib/firebase.ts`.
-4. Inicia el servidor de desarrollo: `npm run dev`.
+Si despliegas en **Vercel**, recuerda configurar las siguientes Variables de Entorno:
+- `NEXT_PUBLIC_FIREBASE_API_KEY`
+- `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`
+- `NEXT_PUBLIC_FIREBASE_PROJECT_ID`
+- `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`
+- `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`
+- `NEXT_PUBLIC_FIREBASE_APP_ID`
 
-## 🌐 Despliegue
+## 👥 Roles de Usuario
 
-La aplicación está configurada para despliegue continuo en Vercel. Recuerda configurar las variables de entorno en el panel de Vercel para una conexión segura con Firebase.
+1. **Vendedor:** Puede registrar nuevas consultas. Sus datos se asocian automáticamente a cada registro.
+2. **Admin:** Acceso total al Dashboard y Reportes. El rol se asigna manualmente en la colección `users` de Firestore.
+
+---
+Desarrollado con ❤️ para optimizar la gestión de ventas.
