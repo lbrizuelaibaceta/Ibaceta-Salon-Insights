@@ -1,24 +1,23 @@
-
 import { initializeApp, getApps, FirebaseApp } from "firebase/app";
-import { getFirestore, collection, addDoc, serverTimestamp, Firestore, getDocs, query, orderBy, Timestamp, setDoc, doc } from "firebase/firestore";
+import { getFirestore, collection, addDoc, serverTimestamp, Firestore, getDocs, query, orderBy, Timestamp } from "firebase/firestore";
 import type { LeadFormData, StoredLead, StoredWhatsAppLead, StoredCallLead } from "@/types";
 
-// Firebase config is now read from environment variables
+// Configuración de Firebase - Prioriza Variables de Entorno para Seguridad
 const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "AIzaSyBsrFMAwAXmlsmiz0JTZdoPguquRZ8KECc",
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || "salon-insights-8tmhc.firebaseapp.com",
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "salon-insights-8tmhc",
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || "salon-insights-8tmhc.firebasestorage.app",
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || "138104417973",
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "1:138104417973:web:caacafebd73058f29a58fc",
 };
 
-// Initialize Firebase
+// Inicialización de Firebase
 let app: FirebaseApp;
 if (getApps().length === 0) {
-  // Check if any of the placeholder values are still there.
-  if (Object.values(firebaseConfig).some(value => !value)) {
-     console.error("CRITICAL: Firebase config environment variables are not set.");
+  // Verificación de seguridad básica
+  if (!firebaseConfig.apiKey || firebaseConfig.apiKey.startsWith("TU_")) {
+     console.error("ALERTA: Las credenciales de Firebase no están configuradas correctamente.");
   }
   app = initializeApp(firebaseConfig);
 } else {
@@ -33,15 +32,13 @@ export const addLeadToFirestore = async (leadData: LeadFormData) => {
       ...leadData,
       createdAt: serverTimestamp(),
     });
-    console.log("Lead added with ID:", docRef.id);
     return { success: true, id: docRef.id };
   } catch (error) {
-    console.error("Error adding document to Firestore (raw): ", error);
-    let errorMessage = "Error al registrar la consulta en la base de datos.";
+    console.error("Error al añadir lead:", error);
+    let errorMessage = "Error al registrar la consulta.";
     if (error instanceof Error) {
       errorMessage = `${errorMessage} Detalles: ${error.message}`;
     }
-    console.error("Error adding document to Firestore (processed message): ", errorMessage);
     return { success: false, error: errorMessage };
   }
 };
@@ -85,18 +82,15 @@ export const getLeadsFromFirestore = async (): Promise<StoredLead[]> => {
           } as StoredCallLead;
           break;
         default:
-          console.warn(`Unknown or removed channel type: ${data.channelType} for doc ID: ${doc.id}`);
-          // Skip unknown types
           return;
       }
       leads.push(lead);
     });
     return leads;
   } catch (error) {
-    console.error("[ Server ] Error in getLeadsFromFirestore:", error);
+    console.error("Error al obtener leads:", error);
     return [];
   }
 };
 
-// Export app and db for use in other parts of the application, like AuthContext.
 export { app, db };
