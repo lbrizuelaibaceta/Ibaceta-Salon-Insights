@@ -6,7 +6,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import Link from 'next/link';
 
 import { Button } from "@/components/ui/button";
 import {
@@ -87,7 +86,7 @@ export default function LoginPage() {
     <div className="flex items-center justify-center min-h-[calc(100vh-200px)]">
       <Card className="w-full max-w-sm">
         <CardHeader className="space-y-1 text-center">
-          <Image 
+          <Image
             src="https://www.rribaceta.com.ar/equipamiento-comercial/img/logo-17237281228.jpg"
             alt="Ibaceta Logo"
             width={200}
@@ -128,10 +127,10 @@ export default function LoginPage() {
                   <FormItem>
                     <FormLabel>Contraseña</FormLabel>
                     <FormControl>
-                      <Input 
+                      <Input
                         placeholder="******"
-                        {...field} 
-                        type="password" 
+                        {...field}
+                        type="password"
                         disabled={isLoading}
                       />
                     </FormControl>
@@ -145,11 +144,8 @@ export default function LoginPage() {
                 {isLoading ? "Ingresando..." : "Ingresar"}
                 <LogIn className="ml-2 h-4 w-4" />
               </Button>
-               <p className="text-sm text-center text-muted-foreground">
-                ¿No tienes una cuenta?{' '}
-                <Link href="/register" className="underline text-primary hover:text-primary/80">
-                  Regístrate aquí
-                </Link>
+              <p className="text-sm text-center text-muted-foreground">
+                Si no tenés cuenta, contactá al administrador.
               </p>
             </CardFooter>
           </form>

@@ -6,7 +6,9 @@ const requiredString = z.string().min(1, "Este campo es requerido.");
 
 export const salonNames = [
   "Alameda",
+  "Maipú",
   "Multiespacio",
+  "Río Cuarto",
   "San Juan",
   "San Luis",
   "San Martin",
