@@ -65,7 +65,7 @@ const interestLevelOptions: { value: InterestLevel | typeof ALL_FILTER_SENTINEL;
   { value: "caliente", label: "Muy interesado" },
   { value: "templado", label: "Interesado" },
   { value: "frío", label: "Desinteresado" },
-  { value: "erroneo", label: "Erroneo/Equivocado" },
+  { value: "erroneo", label: "Erroneo" },
 ];
 
 const salonOptionsList = [

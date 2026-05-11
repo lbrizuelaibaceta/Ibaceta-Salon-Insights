@@ -35,7 +35,7 @@ const interestOptions: { value: InterestLevel; label: string; icon: React.Elemen
   { value: "caliente", label: "Muy interesado", icon: Flame },
   { value: "templado", label: "Interesado", icon: Sun },
   { value: "frío", label: "Desinteresado", icon: Snowflake },
-  { value: "erroneo", label: "Erroneo/Equivocado", icon: XCircle },
+  { value: "erroneo", label: "Erroneo", icon: XCircle },
 ];
 
 const callSourceOptions: { value: CallSource; label: string }[] = [
